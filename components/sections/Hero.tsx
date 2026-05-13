@@ -25,9 +25,11 @@ export default function Hero() {
             <Image 
               src="/profile.jpg" // assuming you saved my picture as 'profile.jpg' in the /public folder
               alt="Susanta Daw"
-              layout="fill"
-              objectFit="cover"
+              fill
+              style={{ objectFit: "cover" }}
+
               priority
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             />
           </div>
         </div>

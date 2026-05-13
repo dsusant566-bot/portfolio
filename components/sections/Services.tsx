@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Globe, Briefcase, DollarSign, Zap, X, Send, MessageCircle } from 'lucide-react';
 
-const services = [
+const myServices = [
   {
     title: 'Web Development',
     description: 'Building fast, SEO-friendly, and scalable web applications.',
@@ -16,14 +16,22 @@ const services = [
     icon: <Briefcase size={32} className="text-[var(--primary)]" />,
   },
   {
-    title: 'Loan Consulting',
-    description: 'Professional, trustworthy guidance for financial and loan processing.',
-    icon: <DollarSign size={32} className="text-[var(--primary)]" />,
-  },
-  {
     title: 'Automation (n8n)',
     description: 'Streamlining business workflows with AI & intelligent automation.',
     icon: <Zap size={32} className="text-[var(--primary)]" />,
+  },
+];
+
+const myAdvisors = [
+  {
+    title: 'Finance & Loans',
+    description: 'Drawing on 14+ years of sales expertise, I provide expert guidance in **Finance** planning and investment strategies, as well as comprehensive consultancy for Home, Business, and Personal **Loans**, including processing support.',
+    icon: <DollarSign size={32} className="text-[var(--primary)]" />,
+  },
+  {
+    title: 'Property',
+    description: 'Leveraging 14+ years of sales experience, I offer professional advice on real estate, **Property** resale, and wholesale development.',
+    icon: <MessageCircle size={32} className="text-[var(--primary)]" />,
   },
 ];
 
@@ -91,11 +99,29 @@ export default function Services() {
       className="py-20 bg-[var(--background)]"
     >
       <div className="container mx-auto px-6">
-        <h2 className="text-4xl font-bold mb-16 text-center text-[var(--foreground)]">
-          My Expertise
+        <h2 className="text-4xl font-bold mb-8 text-center text-[var(--foreground)]">
+          My Services
         </h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
-          {services.map((service, idx) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto mb-20">
+          {myServices.map((service, idx) => (
+            <motion.div
+              key={idx}
+              whileHover={{ y: -5 }}
+              onClick={() => setSelectedService(service.title)}
+              className="cursor-pointer p-8 bg-[var(--background)] border border-[var(--secondary)]/10 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center h-full"
+            >
+              <div className="mb-6 p-4 bg-[var(--primary)]/5 rounded-xl text-[var(--primary)]">{service.icon}</div>
+              <h3 className="text-2xl font-bold mb-4 text-[var(--foreground)]">{service.title}</h3>
+              <p className="text-[var(--secondary)] leading-relaxed">{service.description}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        <h2 className="text-4xl font-bold mb-8 text-center text-[var(--foreground)]">
+          My Advisors
+        </h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          {myAdvisors.map((service, idx) => (
             <motion.div
               key={idx}
               whileHover={{ y: -5 }}
